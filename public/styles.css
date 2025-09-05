@@ -1,0 +1,28 @@
+/* styles.css code ... */:root { --bg:#0b1020; --card:#121a33; --muted:#8fa0c6; --text:#e8ecf8; --accent:#8ab4ff; --accent2:#7cf; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); }
+.app { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+header { margin-bottom: 1rem; }
+header h1 { margin: 0 0 0.25rem; font-size: 1.8rem; }
+header .sub { margin: 0; color: var(--muted); }
+
+.setup { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 0.75rem; background: var(--card); padding: 1rem; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); align-items: end; }
+.field { display:flex; flex-direction: column; gap: 0.35rem; }
+label { font-size: 0.9rem; color: var(--muted); }
+input { background: #0e1630; color: var(--text); border: 1px solid #22315f; border-radius: 12px; padding: 0.7rem 0.9rem; outline: none; }
+input:focus { border-color: var(--accent); }
+button { background: linear-gradient(180deg, var(--accent), var(--accent2)); border: none; color: #00122a; font-weight: 700; padding: 0.8rem 1.1rem; border-radius: 12px; cursor: pointer; }
+.hint { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+.chat { background: var(--card); border-radius: 16px; padding: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+.hidden { display: none; }
+.roomBar { display:flex; justify-content: space-between; align-items:center; border-bottom: 1px solid #22315f; padding-bottom: 0.5rem; margin-bottom: 0.5rem; }
+#messages { height: 50vh; overflow-y: auto; display:flex; flex-direction: column; gap: 0.5rem; padding-right: 0.25rem; }
+.msg .meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.2rem; }
+.bubble { background: #0e1630; border: 1px solid #22315f; padding: 0.6rem 0.8rem; border-radius: 12px; max-width: 75ch; word-wrap: break-word; }
+.msg.self { align-self: flex-end; text-align: right; }
+.msg.self .bubble { background: #0f2250; border-color: #24428a; }
+.bubble.failed { color: #ffb4b4; border-color: #6c1b1b; }
+#typing { height: 1.25rem; color: var(--muted); font-size: 0.9rem; }
+#sendForm { display:flex; gap: 0.5rem; margin-top: 0.5rem; }
+#messageInput { flex:1; }

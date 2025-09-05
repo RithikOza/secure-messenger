@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Messenger (E2EE)</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Secure Messenger</h1>
+      <p class="sub">End-to-end encrypted rooms. Server relays ciphertext only.</p>
+    </header>
+
+    <section class="setup">
+      <div class="field">
+        <label>Display Name</label>
+        <input id="name" placeholder="Alice" maxlength="48" />
+      </div>
+      <div class="field">
+        <label>Room</label>
+        <input id="room" placeholder="team-chat" maxlength="64" />
+      </div>
+      <div class="field">
+        <label>Room Passphrase</label>
+        <input id="pass" type="password" placeholder="strong shared secret" />
+      </div>
+      <button id="joinBtn">Join</button>
+      <p class="hint">Share the exact <b>room</b> and <b>passphrase</b> with your peers. Keep it secret.</p>
+    </section>
+
+    <section id="chat" class="chat hidden">
+      <div class="roomBar">
+        <div>
+          <span>Room:</span> <b id="roomLabel"></b>
+        </div>
+        <div id="presence">0 online</div>
+      </div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div id="typing" class="typing"></div>
+      <form id="sendForm" autocomplete="off">
+        <input id="messageInput" placeholder="Type a message…" maxlength="2000" />
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
