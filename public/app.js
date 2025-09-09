@@ -70,7 +70,6 @@ joinBtn.addEventListener('click', async () => {
   const passphrase=passEl.value;
   if(!room||!passphrase){ alert('Enter room and passphrase.'); return; }
   key=await deriveKey(passphrase, room);
-
   socket=io();
   socket.on('connect', ()=>{ socket.emit('join',{room,name:displayName});
     chatSec.classList.remove('hidden'); roomLabel.textContent=room; });

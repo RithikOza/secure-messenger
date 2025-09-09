@@ -1,0 +1,206 @@
+:root {
+  --bg: #0f1424;
+  --card: #1c2333;
+  --muted: #a0b0d6;
+  --text: #e6ebf8;
+  --accent: #6fc1ff;
+  --accent2: #4fa1ff;
+  --input-bg: #212946;
+  --input-border: #37415a;
+  --bubble-self: #2c3a70;
+  --bubble-other: #212946;
+  --shadow: rgba(0, 0, 0, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+header {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+header .sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.setup {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 1rem;
+  background: var(--card);
+  padding: 1.5rem;
+  border-radius: 20px;
+  box-shadow: 0 12px 36px var(--shadow);
+  align-items: end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+label {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+input {
+  background: var(--input-bg);
+  color: var(--text);
+  border: 1px solid var(--input-border);
+  border-radius: 14px;
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  transition: border 0.2s, background 0.2s;
+}
+
+input:focus {
+  border-color: var(--accent);
+  background: #1f2a44;
+  outline: none;
+}
+
+button {
+  background: linear-gradient(180deg, var(--accent), var(--accent2));
+  border: none;
+  color: #00122a;
+  font-weight: 700;
+  padding: 0.85rem 1.2rem;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--shadow);
+}
+
+.hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.chat {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 12px 36px var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.hidden {
+  display: none;
+}
+
+.roomBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--input-border);
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+#messages {
+  height: 55vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-right: 0.25rem;
+}
+
+.msg .meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+
+.bubble {
+  background: var(--bubble-other);
+  border: 1px solid var(--input-border);
+  padding: 0.7rem 1rem;
+  border-radius: 18px;
+  max-width: 75ch;
+  word-wrap: break-word;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  transition: background 0.2s;
+}
+
+.msg.self {
+  align-self: flex-end;
+  text-align: right;
+}
+
+.msg.self .bubble {
+  background: var(--bubble-self);
+  border-color: #3a4b80;
+}
+
+.bubble.failed {
+  color: #ffb4b4;
+  border-color: #8a1b1b;
+}
+
+#typing {
+  height: 1.4rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  font-style: italic;
+}
+
+#sendForm {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+#messageInput {
+  flex: 1;
+  border-radius: 16px;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--text);
+  outline: none;
+  transition: border 0.2s, background 0.2s;
+}
+
+#messageInput:focus {
+  border-color: var(--accent);
+  background: #1f2a44;
+}
